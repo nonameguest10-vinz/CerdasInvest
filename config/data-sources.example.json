@@ -1,0 +1,28 @@
+{
+  "environment": "development",
+  "market": {
+    "provider": "unconfigured",
+    "exchange": "IDX",
+    "preferredMode": "end_of_day",
+    "licenseStatus": "not_configured",
+    "enabled": false
+  },
+  "fundamentals": {
+    "provider": "official_filings_or_licensed_vendor",
+    "enabled": false
+  },
+  "macro": {
+    "provider": "official_sources",
+    "enabled": false
+  },
+  "news": {
+    "provider": "unconfigured",
+    "licenseStatus": "not_configured",
+    "enabled": false
+  },
+  "notes": [
+    "Do not place API keys or secrets in this file.",
+    "Do not expose vendor credentials in frontend code.",
+    "Display data freshness and source with every market observation."
+  ]
+}
