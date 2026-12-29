@@ -135,7 +135,14 @@ function renderInstruments(){document.getElementById('instrumentsList').innerHTM
 function calcRisk(){const s=Number(document.getElementById('risk1').value)+Number(document.getElementById('risk2').value);const label=s<=3?'Cenderung konservatif':s<=4?'Moderat':'Cenderung agresif';const el=document.getElementById('riskResult');el.hidden=false;el.textContent='Hasil latihan: '+label+'. Ini bukan rekomendasi alokasi atau profil risiko resmi. Pertimbangkan juga pendapatan, kewajiban, dana darurat, tujuan, dan pengalaman investasi.';document.getElementById('riskText').textContent=label.replace('Cenderung ','')}
 function addWatch(){const el=document.getElementById('watchInput');const v=el.value.trim().toUpperCase();if(!v||v.length>24||!/^[A-Z0-9 ._-]+$/.test(v)){alert('Masukkan kode atau nama aset yang valid.');return}const list=getStore('watch',[]);if(!list.includes(v))list.unshift(v);setStore('watch',list);el.value='';renderWatch()}
 function removeWatch(v){setStore('watch',getStore('watch',[]).filter(x=>x!==v));renderWatch()}
-function renderWatch(){const list=getStore('watch',[]);document.getElementById('watchCount').textContent=list.length;const box=document.getElementById('watchList');box.className=list.length?'':'empty';box.innerHTML=list.length?list.map(v=>'<div class="watchrow"><div><b>'+v+'</b><small>Data harga belum terhubung</small></div><button class="btn ghost" onclick="removeWatch(\''+v+'\')">Hapus</button></div>').join(''):'Belum ada aset di watchlist. Tambahkan kode saham atau instrumen yang ingin dipelajari.'}
+function renderWatch(){
+  const list=getStore('watch',[]);
+  document.getElementById('watchCount').textContent=list.length;
+  const box=document.getElementById('watchList');
+  box.className=list.length?'':'empty';
+  box.innerHTML=list.length?list.map(v=>'<div class="watchrow"><div><b>'+v+'</b><small>Data harga belum terhubung</small></div><button class="btn ghost" type="button" data-remove-watch="'+v+'">Hapus</button></div>').join(''):'Belum ada aset di watchlist. Tambahkan kode saham atau instrumen yang ingin dipelajari.';
+  box.querySelectorAll('[data-remove-watch]').forEach(btn=>btn.addEventListener('click',()=>removeWatch(btn.dataset.removeWatch)));
+}
 function val(id){const n=Number(document.getElementById(id).value);return document.getElementById(id).value.trim()===''||!Number.isFinite(n)?null:n}
 function fmt(n){return n===null||!Number.isFinite(n)?'—':n.toLocaleString('id-ID',{maximumFractionDigits:2})}
 function fillExample(){const d={company:'Perusahaan ABC (fiktif)',price:1200,eps:100,bvps:800,profit:1500,equity:9000,debt:4000,revenueNow:12000,revenuePrev:11000,cashflow:1800,peerPe:12};Object.keys(d).forEach(k=>document.getElementById(k).value=d[k])}
